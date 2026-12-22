@@ -23,7 +23,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{border:0;backgrou
 .tile svg{display:block;width:100%;height:100%}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
-<script src="ikon.js"></script>
+<script src="ikon.js"></script><script src="negara.js"></script>
 <style>
 header{background:var(--blue);color:#fff;border-radius:0 0 34px 34px;padding:18px 0 26px;position:relative;overflow:hidden}
 header::before,header::after{content:"";position:absolute;border-radius:50%;background:#3a4eee}
@@ -38,8 +38,8 @@ header .wrap{position:relative;z-index:1}h1{font-size:19px;font-weight:700;lette
 button:disabled{opacity:.5;cursor:default}
 main{padding-block:22px 130px}#status{background:var(--field);border-radius:16px;padding:14px 16px;margin-bottom:18px}
 </style>
-<header id="hd"><div class="wrap"><div class="row"><h1><img src="logo.svg" alt="" width="34" height="34">MyStashes</h1><button id="eye" aria-label="Sorok atau tunjuk jumlah" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/><path id="slash" d="M4 20 20 4" hidden/></svg></button></div>
-<p id="total" class="num">RM –</p><p id="checked">Jumlah semua tabung</p><div id="strip" aria-hidden="true"></div>
+<header id="hd"><div class="wrap"><div class="row"><h1><img src="logo.svg" alt="" width="34" height="34">MyStashes</h1><span style="display:flex;align-items:center;gap:8px"><button id="mwB" aria-label="Pilih mata wang"><span class="bd"></span><span id="mwK">MYR</span></button><button id="eye" aria-label="Sorok atau tunjuk jumlah" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/><path id="slash" d="M4 20 20 4" hidden/></svg></button></span></div>
+<p id="total" class="num">–</p><p id="checked">Jumlah semua tabung</p><div id="strip" aria-hidden="true"></div>
 <div id="acts"><button data-k="masuk" disabled><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v13M6 11.500l6 6 6-6M5 21h14"/></svg></span>Masuk</button><button data-k="keluar" disabled><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17V4M6 9.500l6-6 6 6M5 21h14"/></svg></span>Keluar</button><button data-k="pindah" disabled><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg></span>Pindah</button><button data-k="semak" disabled><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.300l2.800 2.800L16 9.500"/></svg></span>Semak baki</button></div></div></header>
 <style>
 .tile{background:linear-gradient(155deg,var(--t),light-dark(color-mix(in srgb,var(--d) 24%,var(--l)),color-mix(in srgb,var(--d) 14%,#11121c)))}
@@ -61,6 +61,10 @@ header::after{background:radial-gradient(circle at 34% 30%,#a9ecff,#3aa8ff 45%,#
 #strip{height:14px;background:#0a1680;padding:2px;border-radius:9px}#strip i:first-child{border-radius:6px 0 0 6px}#strip i:last-child{border-radius:0 6px 6px 0}
 body nav{inset:auto 12px max(12px,env(safe-area-inset-bottom));max-width:560px;margin:auto;border:1px solid light-dark(#ffffffc0,#ffffff1c);border-radius:28px;padding:8px;background:light-dark(#ffffffd9,#1b1d2dd9);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 16px 36px -12px #0b124a66}
 nav #imp{background:linear-gradient(160deg,#ff8a6b,#ff4b3a);border-radius:21px;box-shadow:0 1px 0 #ffd0c4 inset}body #toast{bottom:104px}
+#total,.pot .num,#vB,#pCard #pT,.fr b,.lg .num{white-space:nowrap;overflow-wrap:normal}.pot .num,.fr b{width:100%}
+#mwB{display:flex;align-items:center;gap:7px;background:#ffffff26;border-radius:22px;padding:0 13px 0 10px;font-weight:600;font-size:14px}.bd{display:block;flex:none;width:32px;height:24px;border-radius:5px;background:url(bendera.webp) 0 0/512px auto;box-shadow:0 0 0 1px #0000001f}#mwB .bd{zoom:.72}
+#mwL{list-style:none;margin:0;padding:0}#mwL button{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:13px;align-items:center;width:100%;text-align:left;padding:10px 0;border-top:1px solid var(--line)}#mwL b{display:block;font-weight:600;line-height:1.25}#mwL small{font-size:13px;color:var(--soft)}#mwL .k{font-weight:600;text-align:right}#mwL .k small{display:block;font-weight:400}#mwL [aria-pressed=true]{color:var(--act)}#mwL h3{font-size:14px;color:var(--soft);font-weight:600;margin:18px 0 6px}
+#dM{height:92dvh}#mwC{position:sticky;top:-26px;background:var(--bg);padding:14px 0 10px;z-index:1}
 </style>
 <main class="wrap"><section id="join" hidden><p style="display:flex;align-items:center;gap:12px;font-size:24px;font-weight:800;letter-spacing:-.03em;margin:10px 0 30px"><img src="logo.svg" alt="" width="52" height="52">MyStashes</p><h2>Sambung ke rekod anda</h2><p class="soft" style="margin:8px 0 18px">Rekod disimpan dalam Google Sheets anda sendiri. Kunci sambungan terdapat pada helaian “Sambungan”.</p>
 <form id="fJ"><label>URL web app<input id="jU" type="url" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec"></label><label>Kunci sambungan<input id="jK" autocomplete="off" autocapitalize="none" spellcheck="false"></label><p class="err" id="eJ" role="alert"></p><button id="sJ" style="background:var(--blue);color:#fff;border-radius:18px;min-height:54px;font-weight:700">Sambung</button></form></section><p id="status" role="status">Memuatkan rekod…</p>
@@ -135,10 +139,11 @@ dialog .row>button,.alt,#aiS{border-radius:18px;min-height:52px;padding:0 20px;f
 #vB{font-size:40px;font-weight:800;letter-spacing:-.04em;line-height:1.1;margin:4px 0 10px}#vG .bar{background:var(--field);height:10px;margin:0 0 8px}#vA{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0 8px}#vA button{background:var(--field);border-radius:18px;min-height:52px;font-weight:600}#vA button:first-child{background:var(--blue);color:#fff}
 </style>
 <nav aria-label="Menu"><button data-t="utama" aria-current="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 3.300a1.600 1.600 0 0 1 2 0l7 5.800c.6.500 1 1.200 1 2V19a2 2 0 0 1-2 2h-4v-6H9v6H5a2 2 0 0 1-2-2v-7.900c0-.8.400-1.500 1-2z"/></svg>Utama</button><button data-t="rekod"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 2h12a2 2 0 0 1 2 2v18l-4-2.500-4 2.500-4-2.500L4 22V4a2 2 0 0 1 2-2zm2 5v2h8V7zm0 5v2h6v-2z"/></svg>Rekod</button><button data-t="pelan"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16a1.500 1.500 0 0 1 0 5H4a1.500 1.500 0 0 1 0-5zm0 6.500h11a1.500 1.500 0 0 1 0 4.500H4a1.500 1.500 0 0 1 0-4.500zM4 17h6a1.500 1.500 0 0 1 0 4.500H4A1.500 1.500 0 0 1 4 17z"/></svg>Pelan</button><button data-t="tulis"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 16.500V20h3.500L18 9.500 14.500 6zM15.800 4.700l3.500 3.500 1.300-1.300a1.500 1.500 0 0 0 0-2.100l-1.400-1.400a1.500 1.500 0 0 0-2.100 0z"/></svg>Rujukan</button><button id="imp" disabled aria-label="Import penyata">Import</button></nav>
+<dialog id="dM" aria-labelledby="mwH"><div class="row" style="justify-content:space-between"><h2 id="mwH">Mata wang</h2><button class="alt" data-x style="padding:0 16px">Tutup</button></div><p class="soft" style="margin-top:8px">Pilihan ini menukar simbol dan paparan sahaja. Jumlah tidak ditukar mengikut kadar pertukaran.</p><div id="mwC"><input id="mwS" type="search" autocomplete="off" placeholder="Cari negara atau mata wang" aria-label="Cari negara atau mata wang"></div><p class="err" id="eM" role="alert"></p><ul id="mwL"></ul><p id="mwN" class="soft" hidden>Tiada padanan.</p></dialog>
 <dialog id="dV" aria-labelledby="vN"><div class="row" style="justify-content:space-between"><h2 id="vN"></h2><button class="alt" data-x aria-label="Tutup" style="padding:0 16px">Tutup</button></div><div id="vP" class="tile"></div><p class="soft" style="margin-top:16px">Baki</p><p id="vB" class="num"></p><div id="vG"></div><div id="vA"></div><button id="vC"><span class="soft">Kod rujukan</span><b></b><span class="cp">Salin</span></button><ul id="vL" class="lg"></ul><div class="row" style="margin-top:14px"><button class="alt" id="vE">Ubah tabung</button><button class="alt" id="vR">Semua rekod</button></div></dialog>
 
 <dialog id="dT" aria-labelledby="tH"><form id="fT"><h2 id="tH"></h2>
-<label>Jumlah (RM)<input id="amt" inputmode="decimal" autocomplete="off" placeholder="0.00"></label>
+<label><span>Jumlah (<span class="mw">RM</span>)</span><input id="amt" inputmode="decimal" autocomplete="off" placeholder="0.00"></label>
 <style>#srcB{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--field);border-radius:18px;padding:5px}#srcB button{border-radius:14px;min-height:54px;font-weight:600;font-size:15px;line-height:1.25;padding:6px 8px}#srcB small{display:block;font-weight:400;font-size:13px;color:var(--soft)}#srcB [aria-checked=true]{background:var(--bg);box-shadow:0 2px 8px #0b124a26;color:var(--act)}</style>
 <div id="srcW"><p class="lb" id="srcL" style="margin-bottom:6px">Sumber wang</p><div id="srcB" role="radiogroup" aria-labelledby="srcL"><button type="button" role="radio" data-src="baru">Wang baharu<small>Jumlah keseluruhan bertambah</small></button><button type="button" role="radio" data-src="free">Belum diagih<small id="srcF"></small></button></div></div>
 <label id="lFrom">Daripada tabung<select id="from"></select></label>
@@ -151,7 +156,7 @@ dialog .row>button,.alt,#aiS{border-radius:18px;min-height:52px;padding:0 20px;f
 
 <dialog id="dS" aria-labelledby="sH"><form id="fS"><h2 id="sH">Semak baki</h2>
 <p class="soft">Masukkan baki semasa akaun simpanan anda. Sebarang perbezaan, seperti agihan keuntungan atau transaksi yang belum direkod, boleh diselaraskan di sini.</p>
-<label>Baki semasa akaun (RM)<input id="real" inputmode="decimal" autocomplete="off" placeholder="0.00"></label>
+<label><span>Baki semasa akaun (<span class="mw">RM</span>)</span><input id="real" inputmode="decimal" autocomplete="off" placeholder="0.00"></label>
 <p id="diff" role="status"></p>
 <label id="lWhere"><span id="wT"></span><select id="where"></select></label>
 <label id="lSn">Catatan (pilihan)<input id="snote" maxlength="120" autocomplete="off" placeholder="Contoh: agihan keuntungan tahunan"></label>
@@ -178,17 +183,20 @@ dialog .row>button,.alt,#aiS{border-radius:18px;min-height:52px;padding:0 20px;f
 <p class="lb" id="ikL">Ikon</p><div id="ikP" role="radiogroup" aria-labelledby="ikL"></div><p class="lb" id="hL">Warna</p><div id="hP" role="radiogroup" aria-labelledby="hL"></div>
 <label>Kod ringkas (pilihan)<input id="code" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false"><span class="soft" style="font-weight:400">Dijana secara automatik dan boleh diubah. Bermula dengan TB, huruf sahaja.</span></label>
 <label>Kata kunci (pilihan)<input id="kata" autocomplete="off" placeholder="Contoh: sewa, rumah sewa"><span class="soft" style="font-weight:400">Asingkan dengan koma. Transaksi yang mengandungi kata kunci ini dipadankan dengan tabung ini.</span></label>
-<label>Sasaran RM (pilihan)<input id="goal" inputmode="decimal" autocomplete="off" placeholder="Contoh: 10000"></label>
-<label>Pelan bulanan RM (pilihan)<input id="plan" inputmode="decimal" autocomplete="off" placeholder="Contoh: 200.00"><span class="soft" style="font-weight:400">Jumlah yang diperuntukkan setiap bulan apabila wang diagihkan mengikut pelan.</span></label>
+<label><span>Sasaran <span class="mw">RM</span> (pilihan)</span><input id="goal" inputmode="decimal" autocomplete="off" placeholder="Contoh: 10000"></label>
+<label><span>Pelan bulanan <span class="mw">RM</span> (pilihan)</span><input id="plan" inputmode="decimal" autocomplete="off" placeholder="Contoh: 200.00"><span class="soft" style="font-weight:400">Jumlah yang diperuntukkan setiap bulan apabila wang diagihkan mengikut pelan.</span></label>
 <p class="err" id="eP" role="alert"></p>
 <div class="row"><button id="sP">Simpan</button><button type="button" class="alt" id="xP">Tutup tabung</button><button type="button" class="alt" data-x>Batal</button></div></form></dialog>
 <div id="toast" role="status" hidden><span id="tMsg"></span><button id="undo" class="alt">Buat asal</button></div>
 
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
-const rm=(s,sign)=>(s<0?'−':sign&&s>0?'+':'')+'RM'+(Math.abs(s)/100).toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2});
+const NEG=window.NEGARA||{n:[['MY','Malaysia','MYR']],c:{MYR:['RM','Ringgit Malaysia',2]}};
+let MW={n:'MY',k:'MYR'};
+const mata=()=>NEG.c[MW.k]||['RM','Ringgit Malaysia',2],simbol=()=>mata()[0]+(/^[A-Z]{3}$/.test(mata()[0])?'\u00a0':'');
+const rm=(s,sign)=>(s<0?'−':sign&&s>0?'+':'')+simbol()+(Math.abs(s)/100).toLocaleString('en-MY',{minimumFractionDigits:mata()[2],maximumFractionDigits:mata()[2]});
 const raw=s=>(s/100).toFixed(2);
-const sen=v=>{v=String(v).replace(/rm|[,\s]/gi,'');return /^\d+(\.\d{1,2})?$/.test(v)?Math.round(+v*100):null};
+const sen=v=>{v=String(v).replace(/^[^\d.\-]+|[,\s]/g,'');return /^\d+(\.\d{1,2})?$/.test(v)?Math.round(+v*100):null};
 const mask=t=>String(t).replace(/\b\d{6}-\d{2}-\d{4}\b/g,'[ditutup]').replace(/\d(?:[ -]?\d){8,}(?![\d]*\.\d)/g,m=>/^\d{1,2}[ -]\d{1,2}[ -]\d{4}/.test(m)||/^\d{4}-\d{2}-\d{2}/.test(m)?m:'[ditutup]');
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const nice=s=>{const[y,m,d]=String(s).split('-').map(Number);return y?new Date(y,m-1,d).toLocaleDateString('ms-MY',{day:'numeric',month:'short',year:'numeric'}):''};
@@ -215,13 +223,17 @@ const look=i=>lookP(pots.find(p=>p.id===i),i===FREE);
 let imgs={},hide=false,view='utama',seg='',cur=null;
 const okImg=u=>/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(u||'');
 const art=i=>okImg(imgs[i])?`<img src="${imgs[i]}" alt="">`:`<img class="ic" src="${IK[look(i).k]||''}" alt="">`;
-const sh=(v,g)=>hide?'RM ••••':rm(v,g);
+const sh=(v,g)=>hide?simbol()+' ••••':rm(v,g);
 const prog=(i,v)=>{const g=pots.find(p=>p.id===i)?.goal;if(!g)return null;const q=v/g;return{w:Math.max(0,Math.min(1,q))*100,t:v>=g?'Sasaran cukup':'Lagi '+sh(g-Math.max(v,0)).replace('.00','')}};
-const go=v=>{view=v;document.querySelectorAll('[data-v]').forEach(e=>e.hidden=e.dataset.v!==v);document.querySelectorAll('[data-t]').forEach(e=>e.setAttribute('aria-current',e.dataset.t===v));$('hd').hidden=v!=='utama';scrollTo(0,0);if(v==='pelan')pelan(1)};
+const go=v=>{view=v;document.querySelectorAll('[data-v]').forEach(e=>e.hidden=e.dataset.v!==v);document.querySelectorAll('[data-t]').forEach(e=>e.setAttribute('aria-current',e.dataset.t===v));$('hd').hidden=v!=='utama';scrollTo(0,0);if(v==='pelan')pelan(1);muatSemua()};
 let seen=null,raf=0;function roll(v){cancelAnimationFrame(raf);const from=seen??0;seen=v;if(hide||from===v||matchMedia('(prefers-reduced-motion:reduce)').matches||document.hidden)return void($('total').textContent=sh(v));const t0=performance.now(),st=t=>{const q=Math.min(1,(t-t0)/900),e=1-(1-q)**4;$('total').textContent=sh(Math.round(from+(v-from)*e));if(q<1)raf=requestAnimationFrame(st)};raf=requestAnimationFrame(st);setTimeout(()=>{if(seen===v)$('total').textContent=sh(v)},1100)}
+const FIT='#total,.pot .num,#vB,#pT,.fr b';
+function muat1(e){if(!e.clientWidth)return;e.style.fontSize='';const w=e.clientWidth,x=e.scrollWidth;if(x>w){const f=parseFloat(getComputedStyle(e).fontSize);let z=Math.floor(f*w/x*10)/10;e.style.fontSize=z+'px';while(e.scrollWidth>e.clientWidth&&z>8)e.style.fontSize=(z-=.5)+'px'}}
+const muatSemua=()=>document.querySelectorAll(FIT).forEach(muat1);
+addEventListener('resize',muatSemua);document.fonts?.ready.then(muatSemua);
 function render(){
   bal=sums();const all=tot(bal);if(!ready())return;
-  roll(all);const c=txs.filter(t=>t.kind==='semak').sort((a,b)=>b.ts-a.ts)[0];
+  $('total').textContent=sh(all);muat1($('total'));roll(all);const c=txs.filter(t=>t.kind==='semak').sort((a,b)=>b.ts-a.ts)[0];
   $('checked').textContent=c?'Baki disahkan pada '+nice(c.date):'Baki belum disahkan';
   document.querySelectorAll('#acts button').forEach(b=>b.disabled=false);$('imp').disabled=false;$('start').hidden=live().length>0;
   const fv=bal[FREE]||0;document.querySelectorAll('[data-fr]').forEach(e=>{const home=e.closest('[data-v=utama]')&&live().length;e.hidden=!fv&&!home;e.classList.toggle('nil',!fv);e.innerHTML=fv||home?`<img src="${IK.koin||''}" alt=""><button class="t" data-fd><span>${fv?'Belum diagih':'Belum diagih · semua wang telah diagihkan'}</span><b class="num ${fv<0?'neg':''}">${sh(fv)}</b></button>${fv>0?'<button class="go" data-fg>Agihkan</button>':''}`:''});
@@ -232,12 +244,12 @@ function render(){
   const cd=codes(),eg=live().filter(p=>cd[p.id]);$('eg1').textContent=eg.length?eg[0].name.toLowerCase()+' atau '+cd[eg[0].id]:'umrah atau TBUMR';$('eg').textContent=(cd[eg[0]?.id]||'TBUMR')+'100 '+(cd[eg[1]?.id]||'TBRAY')+'50';
   $('cl').innerHTML=live().map(p=>`<button data-c="${esc(p.id)}"><span class="tile" style="${look(p.id).css}">${art(p.id)}</span><span>${esc(p.name)}${ds(p)}</span><b>${esc(cd[p.id])}</b></button>`).join('');
   const f=$('filter').value;$('filter').innerHTML='<option value="">Semua tabung</option>'+[FREE,...pots.map(p=>p.id)].map(i=>`<option value="${esc(i)}">${esc(pname(i))}</option>`).join('');
-  $('filter').value=f;if($('filter').selectedIndex<0)$('filter').value='';log();if(cur&&$('dV').open)detail(cur);if(view==='pelan'&&!$('pL').contains(document.activeElement))pelan(planDirty())}
+  $('filter').value=f;if($('filter').selectedIndex<0)$('filter').value='';log();muatSemua();if(cur&&$('dV').open)detail(cur);if(view==='pelan'&&!$('pL').contains(document.activeElement))pelan(planDirty())}
 function detail(i){cur=i;const p=pots.find(p=>p.id===i),v=bal[i]||0,g=prog(i,v),l=sorted().filter(t=>(t.parts||[]).some(x=>x.t===i)).slice(0,4);
   $('vN').innerHTML=i===FREE?'Belum diagih':esc(p.name)+ds(p);$('vP').style.cssText=$('vG').style.cssText=look(i).css;$('vG').className='tile';$('vG').style.background='none';$('vP').innerHTML=art(i);$('vB').textContent=sh(v);
   $('vG').innerHTML=g?`<span class="bar"><i style="width:${g.w}%"></i></span><p class="soft">${g.t} · sasaran ${rm(p.goal).replace('.00','')}</p>`:'';
   $('vA').innerHTML=i===FREE?(plans().length&&v>0?'<button data-q="agih" style="grid-column:span 2">Agihkan mengikut pelan</button>':'')+'<button data-q="pindah">Pindah</button>':'<button data-q="masuk">Masuk</button><button data-q="keluar">Keluar</button><button data-q="pindah">Pindah</button>';
-  $('vC').hidden=i===FREE;$('vC').lastElementChild.previousElementSibling.textContent=codes()[i]||'';$('vC').dataset.c=i;$('vL').innerHTML=items(l,i);$('vE').hidden=i===FREE;$('vR').hidden=!l.length;if(!$('dV').open)$('dV').showModal()}
+  $('vC').hidden=i===FREE;$('vC').lastElementChild.previousElementSibling.textContent=codes()[i]||'';$('vC').dataset.c=i;$('vL').innerHTML=items(l,i);$('vE').hidden=i===FREE;$('vR').hidden=!l.length;if(!$('dV').open)$('dV').showModal();muat1($('vB'))}
 const sorted=()=>[...txs].sort((a,b)=>String(b.date).localeCompare(String(a.date))||b.ts-a.ts);
 const where=t=>{const p=t.kind==='agih'?t.parts.filter(x=>x.sen>0):t.parts||[];if(t.kind==='pindah')return pname(p.find(x=>x.sen<0)?.t)+' → '+pname(p.find(x=>x.sen>0)?.t);
   return p.length?p.map(x=>pname(x.t)+(p.length>1?' '+rm(x.sen):'')).join(', '):'Baki disahkan'};
@@ -487,6 +499,18 @@ $('seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;seg=b.datas
 const eye=()=>{$('slash').toggleAttribute('hidden',!hide);$('eye').setAttribute('aria-pressed',hide)};
 try{hide=localStorage.getItem('sorok')==='1'}catch{}eye();
 $('eye').onclick=()=>{hide=!hide;try{localStorage.setItem('sorok',hide?'1':'0')}catch{}eye();render()};
+/* mata wang */
+const flagPos=c=>{const i=NEG.n.findIndex(x=>x[0]===c);return`background-position:-${i%16*32}px -${Math.floor(i/16)*24}px`};
+function mwShow(){document.querySelectorAll('.mw').forEach(e=>e.textContent=mata()[0]);$('mwK').textContent=MW.k;$('mwB').firstElementChild.style.cssText=flagPos(MW.n)}
+const norm=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function mwList(){const q=norm($('mwS').value.trim()),row=x=>{const c=NEG.c[x[2]];return`<li><button data-n="${x[0]}" aria-pressed="${x[0]===MW.n}"><span class="bd" style="${flagPos(x[0])}"></span><span><b>${esc(x[1])}</b><small>${esc(c[1])}</small></span><span class="k">${esc(c[0])}<small>${x[2]}</small></span></button></li>`};
+  const l=NEG.n.filter(x=>!q||norm(x[1]+' '+x[2]+' '+NEG.c[x[2]][1]+' '+x[0]).includes(q)),top=q?[]:[...new Set([MW.n,'MY','SG','BN','ID','TH','SA'])].map(c=>NEG.n.find(x=>x[0]===c)).filter(Boolean);
+  $('mwL').innerHTML=(top.length?'<li><h3>Cadangan</h3></li>'+top.map(row).join('')+'<li><h3>Semua negara dan wilayah</h3></li>':'')+l.map(row).join('');$('mwN').hidden=l.length>0}
+$('mwB').onclick=()=>{$('mwS').value='';$('eM').textContent='';mwList();$('dM').showModal();$('dM').scrollTop=0};
+$('mwS').oninput=mwList;
+$('mwL').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const x=NEG.n.find(x=>x[0]===b.dataset.n);b.style.opacity=.5;$('eM').textContent='';
+  try{await tulis([['tetapan','matawang',x[0]+':'+x[2]]]);$('dM').close();toast('Mata wang ditukar kepada '+x[2])}catch(err){b.style.opacity='';$('eM').textContent=fail(err);$('dM').scrollTop=0}};
+$('dM').onclick=e=>{if(e.target===$('dM'))$('dM').close()};
 /* halaman pelan */
 let DP=null;
 const upI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>',dnI=upI.replace('M6 15l6-6 6 6','M6 9l6 6 6-6');
@@ -496,7 +520,7 @@ function pelan(keep){if(!ready())return;if(!keep||!DP)DP=plans().map(p=>({id:p.i
   const o=live().filter(p=>!DP.some(x=>x.id===p.id));$('pA').innerHTML=o.map(p=>`<button data-a2="${esc(p.id)}"><span class="tile" style="${look(p.id).css}">${art(p.id)}</span>${esc(pfull(p))}</button>`).join('');$('pAh').hidden=!o.length;$('pE').hidden=DP.length>0;
   $('pX').innerHTML=[FREE,...live().map(p=>p.id)].map(i=>`<option value="${esc(i)}">${esc(pname(i))}</option>`).join('');$('pX').value=setting.lebihan||FREE;if($('pX').selectedIndex<0)$('pX').value=FREE;planSum(g,m)}
 function planSum(g=gotIn(today().slice(0,7)),m=today().slice(0,7)){let t=0,d=0;DP.forEach((x,i)=>{const v=sen(x.v||'0')||0,got=Math.min(v,g[x.id]||0),p=pots.find(p=>p.id===x.id),e=$('ps'+i),full=p.goal&&(bal[x.id]||0)>=p.goal&&got<v;t+=v;d+=got;e.textContent=!v?'Akan dikeluarkan':full?'Sasaran cukup':got>=v?'Telah diisi':got?'Kurang '+rm(v-got):'Belum diisi';e.className=!v||full?'':got>=v?'ok':got?'low':''});
-  $('pT').textContent=sh(t);$('pB').style.width=(t?d/t*100:0)+'%';$('pM').textContent=sh(d)+' telah diisi pada '+BUL(m);$('pS').hidden=!planDirty()}
+  $('pT').textContent=sh(t);muat1($('pT'));$('pB').style.width=(t?d/t*100:0)+'%';$('pM').textContent=sh(d)+' telah diisi pada '+BUL(m);$('pS').hidden=!planDirty()}
 $('pL').oninput=e=>{const i=e.target.dataset.l;if(i){DP[i].v=e.target.value;planSum()}};
 $('pL').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+(b.dataset.u??b.dataset.w),j=b.dataset.u!==undefined?i-1:i+1;[DP[i],DP[j]]=[DP[j],DP[i]];pelan(1)};
 $('pA').onclick=e=>{const i=e.target.closest('button')?.dataset.a2;if(!i)return;const p=pots.find(p=>p.id===i);DP.push({id:i,v:p.goal?raw(p.goal):''});pelan(1);$('pl'+(DP.length-1)).focus()};
@@ -529,7 +553,7 @@ async function call(f,a){if(!conn)throw Error('TIADA_SAMBUNGAN');
   const c=new AbortController(),t=setTimeout(()=>c.abort(),45000);
   try{const r=await fetch(conn.u,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({k:conn.k,f,a}),signal:c.signal,credentials:'omit'}),v=await r.json();if(!v.ok)throw Error(v.ralat||'RALAT');return v.data}finally{clearTimeout(t)}}
 let gem=false,at=0;
-function terima(j){const v=JSON.parse(j);ls.set(CACHE,JSON.stringify({...v,gambar:v.gambar||imgs}));pots=v.pots.sort((a,b)=>a.ts-b.ts);if(v.gambar)imgs=v.gambar;txs=v.txs;gem=v.gemini;okP=okT=1;setting=v.tetapan||{};at=Date.now();$('sheet').href=v.url;$('sheet').hidden=false;say('');render()}
+function terima(j){const v=JSON.parse(j);ls.set(CACHE,JSON.stringify({...v,gambar:v.gambar||imgs}));pots=v.pots.sort((a,b)=>a.ts-b.ts);if(v.gambar)imgs=v.gambar;txs=v.txs;gem=v.gemini;okP=okT=1;setting=v.tetapan||{};{const[n,k]=String(setting.matawang||'MY:MYR').split(':');MW=NEG.n.some(x=>x[0]===n)&&NEG.c[k]?{n,k}:{n:'MY',k:'MYR'}}mwShow();at=Date.now();$('sheet').href=v.url;$('sheet').hidden=false;say('');render()}
 const tulis=async ops=>{const j=await call('tulis',JSON.stringify(ops));ops.forEach(([k,i,v])=>{if(k==='tabung'&&v?.img!==undefined)imgs[i]=v.img});terima(j)};
 P={doc:id=>({set:v=>tulis([['tabung',id,v]]),update:v=>{const{id:_,...o}=pots.find(p=>p.id===id);return tulis([['tabung',id,{...o,...v}]])}})};
 T={doc:id=>({set:v=>tulis([['tx',id,v]]),delete:()=>tulis([['tx',id,null]])})};
