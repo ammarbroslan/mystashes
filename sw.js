@@ -1,6 +1,6 @@
 // App dibuka terus daripada simpanan peranti; versi baharu dimuat turun di belakang.
 // Rekod kewangan tidak disimpan di sini. Tukar V bagi setiap keluaran, dan ASET hanya jika gambar atau fon berubah.
-const V = 'mystashes-v8', ASET = 'mystashes-aset-1';
+const V = 'mystashes-v9', ASET = 'mystashes-aset-1';
 const F = ['./', 'manifest.json', 'logo.svg', 'negara.js', 'qr.js'];
 const A = ["onest.woff2", "onest-ext.woff2", "bendera.webp", "ikon-192.png", "ikon-180.png", "ik-ac.webp", "ik-rumah.webp", "ik-wifi.webp", "ik-api.webp", "ik-topi.webp", "ik-air.webp", "ik-jalan.webp", "ik-kereta.webp", "ik-servis.webp", "ik-beg.webp", "ik-video.webp", "ik-pin.webp", "ik-tadika.webp", "ik-cop.webp", "ik-web.webp", "ik-rtk.webp", "ik-rtm.webp", "ik-motor.webp", "ik-kecemasan.webp", "ik-umrah.webp", "ik-balang.webp", "ik-gaji.webp", "ik-koin.webp", "ik-carta.webp", "ik-kerja.webp", "ik-hadiah.webp", "ik-hati.webp", "ik-pesawat.webp", "ik-makan.webp", "ik-buku.webp", "ik-laptop.webp", "ik-cincin.webp", "ik-minyak.webp", "ik-sukan.webp", "ik-baju.webp", "ik-telefon.webp"];
 const muat = u => new Request(u, { cache: 'reload' });
@@ -15,6 +15,28 @@ self.addEventListener('activate', e => e.waitUntil((async () => {
   for (const k of await caches.keys()) if (k.startsWith('mystashes-') && k !== V && k !== ASET) await caches.delete(k);
   await self.clients.claim();
 })()));
+/* notifikasi peringatan: teks dibina di sini mengikut bahasa peranti */
+self.addEventListener('push', e => e.waitUntil((async () => {
+  let d = {}; try { d = e.data.json(); } catch {}
+  let K = {};
+  if (/^[a-z]{2}$/.test(d.l || '') && d.l !== 'ms') try { K = await ((await caches.match('bahasa-' + d.l + '.json')) || (await fetch('bahasa-' + d.l + '.json'))).json(); } catch {}
+  const t = (k, a) => (K[k] || k).replace('{0}', a), lok = ({ ms: 'ms-MY', en: 'en-GB', zh: 'zh-CN', hi: 'hi-IN', es: 'es-ES', ar: 'ar', fr: 'fr-FR', bn: 'bn-BD', pt: 'pt-BR', ur: 'ur-PK' }[d.l] || 'ms-MY') + '-u-nu-latn';
+  let isi = t('Notifikasi MyStashes berfungsi.');
+  if (d.d) {
+    const D = new Date(d.d), tr = D.toLocaleDateString(lok, { day: 'numeric', month: 'long', year: 'numeric' }), kini = new Date();
+    isi = D.toDateString() === kini.toDateString() ? t('Perlu dibayar hari ini, {0}', D.toLocaleTimeString(lok, { hour: 'numeric', minute: '2-digit' })) : D < kini ? t('Belum ditanda dibayar. Tarikh asal {0}', tr) : t('Perlu dibayar pada {0}', tr);
+    if (D - kini < 6e5) try { await self.navigator.setAppBadge?.(1); } catch {}
+  }
+  await self.registration.showNotification(d.n || 'MyStashes', { body: isi, icon: 'ikon-192.png', badge: 'ikon-192.png', tag: d.i ? 'ingat-' + d.i : 'uji', renotify: true, requireInteraction: !!d.i, dir: d.l === 'ar' || d.l === 'ur' ? 'rtl' : 'ltr', data: { i: d.i || '' } });
+})()));
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const i = String(e.notification.data?.i || '');
+  e.waitUntil((async () => {
+    const w = (await self.clients.matchAll({ type: 'window', includeUncontrolled: true }))[0];
+    if (w) { await w.focus(); if (i) w.postMessage({ ingat: i }); } else await self.clients.openWindow('./' + (i ? '#ingat=' + i : ''));
+  })());
+});
 self.addEventListener('message', e => { if (e.data === 'aset') e.waitUntil(isiAset()); });
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
