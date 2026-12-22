@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#1524b8">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MyStashes">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="ikon-192.png"><link rel="apple-touch-icon" href="ikon-180.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#11121c);--ink:light-dark(#14152b,#f3f3fb);--soft:light-dark(#5d5f78,#a9abc4);--line:light-dark(#e4e4ee,#2c2e42);--field:light-dark(#f3f3f8,#1d1f30);--blue:#2438d8;--hot:#ff5f4c;--act:light-dark(#2438d8,#93a0ff);--bad:light-dark(#c22416,#ff9d90);--good:light-dark(#0a7a52,#66dcae)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -22,7 +22,14 @@ button,input,select,textarea{font:inherit;color:inherit}button{border:0;backgrou
 .tile{--t:light-dark(var(--l),color-mix(in srgb,var(--d) 34%,#11121c));--k:light-dark(var(--d),color-mix(in srgb,var(--d) 62%,#fff));background:var(--t)}
 .tile svg{display:block;width:100%;height:100%}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+</style><style>#sp{position:fixed;inset:0;z-index:9999;display:grid;place-content:center;justify-items:center;text-align:center;padding:24px;color:#fff;background:linear-gradient(155deg,#1524b8,#2f4dff 58%,#1b9cff);transition:opacity .45s ease,transform .45s ease}#sp.x{opacity:0;transform:scale(1.05);pointer-events:none}#sp[hidden]{display:none}html.spk{overflow:hidden;background:#1f38dc}
+#sp svg{overflow:visible}#sp:has(#spR:not([hidden])) :is(.dt,.f,.dn){animation:none}#sp:has(#spR:not([hidden])) .dt{transform:translateY(38px)}#sp b{font-size:30px;font-weight:800;letter-spacing:-.03em;margin-top:18px}#spT{min-height:48px;margin:8px 0 0;font-size:15px;line-height:1.5;max-width:300px;opacity:.88}#spR{background:#fff;color:#1524b8;font-weight:700;border-radius:18px;min-height:50px;padding:0 26px;margin-top:10px}
+#sp .dt{animation:spD .8s linear infinite}@keyframes spD{0%{transform:translateY(-170px);opacity:0;animation-timing-function:cubic-bezier(.5,0,.9,.6)}18%{opacity:1}72%,to{transform:translateY(150px)}}
+#sp .f{transform-box:fill-box;transform-origin:50% 100%;animation:3.2s cubic-bezier(.3,.9,.3,1) infinite}#sp .f3{animation-name:spA}#sp .f2{animation-name:spB}#sp .f1{animation-name:spC}
+@keyframes spA{0%,14%{transform:scaleY(0);opacity:1}26%,92%{transform:none;opacity:1}to{transform:none;opacity:0}}@keyframes spB{0%,39%{transform:scaleY(0);opacity:1}51%,92%{transform:none;opacity:1}to{transform:none;opacity:0}}@keyframes spC{0%,64%{transform:scaleY(0);opacity:1}76%,92%{transform:none;opacity:1}to{transform:none;opacity:0}}
+#sp .d1{transform-origin:344px 226px;animation:spL 1.6s ease-in-out infinite alternate}#sp .d2{transform-origin:168px 326px;animation:spL 1.6s .3s ease-in-out infinite alternate-reverse}@keyframes spL{from{transform:rotate(-5deg)}to{transform:rotate(6deg)}}
+@media(prefers-reduced-motion:reduce){#sp *{animation:none!important}#sp .dt{transform:translateY(38px)}}</style><script>document.documentElement.className="spk"</script></head><body>
+<div id="sp"><svg viewBox="30 -60 460 530" width="210" aria-hidden="true"><g transform="translate(256 262) rotate(10) translate(-256 -248)"><g class="dn d1"><path d="M344 226c8-62 48-98 108-106 4 62-34 106-108 106z" fill="#8fe3c0"/><path d="M344 226c22-44 56-76 108-106-22 58-56 90-108 106z" fill="#5fcb9f"/></g><g class="dn d2"><path d="M168 326c-60 2-96-22-114-70 56-12 100 14 114 70z" fill="#5fd9ae"/><path d="M168 326c-34-30-70-52-114-70 56-12 100 14 114 70z" fill="#8fe3c0"/></g><ellipse cx="256" cy="130" rx="90" ry="24" fill="#fff"/><ellipse cx="256" cy="130" rx="70" ry="14" fill="#141c9c"/><clipPath id="spc"><path d="M130-300h252v434H130z"/></clipPath><g clip-path="url(#spc)"><g class="dt"><circle cx="256" cy="60" r="52" fill="#ffc93c"/><circle cx="256" cy="60" r="32" fill="none" stroke="#e59a12" stroke-width="9"/></g></g><g class="sg"><path d="M178 130q16 47.0 0 94h156q-16 -47.0 0 -94z" fill="#fff" opacity=".2"/><clipPath id="sp1"><path d="M178 130q16 47.0 0 94h156q-16 -47.0 0 -94z"/></clipPath><g clip-path="url(#sp1)"><g class="f f1"><rect x="170" y="130" width="172" height="94" fill="#b9f0d3"/><rect x="290" y="130" width="60" height="94" fill="#8fdcb6" opacity=".75"/></g></g></g><g class="sg"><path d="M178 224q16 49.0 0 98h156q-16 -49.0 0 -98z" fill="#fff" opacity=".2"/><clipPath id="sp2"><path d="M178 224q16 49.0 0 98h156q-16 -49.0 0 -98z"/></clipPath><g clip-path="url(#sp2)"><g class="f f2"><rect x="170" y="224" width="172" height="98" fill="#8fe3c0"/><rect x="290" y="224" width="60" height="98" fill="#5fcb9f" opacity=".75"/></g></g></g><g class="sg"><path d="M178 322q16 49.0 0 98h156q-16 -49.0 0 -98z" fill="#fff" opacity=".2"/><clipPath id="sp3"><path d="M178 322q16 49.0 0 98h156q-16 -49.0 0 -98z"/></clipPath><g clip-path="url(#sp3)"><g class="f f3"><rect x="170" y="322" width="172" height="98" fill="#5fd9ae"/><rect x="290" y="322" width="60" height="98" fill="#35b98a" opacity=".75"/></g></g></g><path d="M166 130a90 24 0 0 0 180 0l-20 0a70 14 0 0 1-140 0z" fill="#fff"/><rect x="164" y="214" width="184" height="24" rx="12.0" fill="#fff"/><rect x="164" y="312" width="184" height="24" rx="12.0" fill="#fff"/><rect x="164" y="406" width="184" height="30" rx="15.0" fill="#fff"/></g></svg><b>MyStashes</b><p id="spT" role="status"></p><button id="spR" hidden></button></div>
 <script src="ikon.js"></script><script src="negara.js"></script>
 <style>
 header{background:var(--blue);color:#fff;border-radius:0 0 34px 34px;padding:18px 0 26px;position:relative;overflow:hidden}
@@ -69,7 +76,7 @@ nav #imp{background:linear-gradient(160deg,#ff8a6b,#ff4b3a);border-radius:21px;b
 @media(max-width:379px){#mwK{display:none}}html:is([lang=ar],[lang=ur],[lang=hi],[lang=bn],[lang=zh]) body{font-family:Onest,"Noto Sans",system-ui,-apple-system,"Geeza Pro","Noto Naskh Arabic","Noto Nastaliq Urdu","Kohinoor Devanagari","Kohinoor Bangla","PingFang SC","Microsoft YaHei","Nirmala UI",sans-serif}html[lang=ur] body{line-height:1.7}html:is([lang=hi],[lang=bn],[lang=ar],[lang=ur]) :is(h1,h2,.num,b,button){letter-spacing:0!important}#mwC{position:sticky;top:-26px;background:var(--bg);padding:14px 0 10px;z-index:1}
 </style>
 <main class="wrap"><section id="join" hidden><button id="jL" class="alt" style="float:inline-end;min-height:44px;font-size:14px;margin-top:4px"></button><p style="display:flex;align-items:center;gap:12px;font-size:24px;font-weight:800;letter-spacing:-.03em;margin:10px 0 30px"><img src="logo.svg" alt="" width="52" height="52">MyStashes</p><h2>Sambung ke rekod anda</h2><p class="soft" style="margin:8px 0 18px">Rekod disimpan dalam Google Sheets anda sendiri. Kunci sambungan terdapat pada helaian “Sambungan”.</p>
-<p id="jI" class="soft" hidden style="margin:0 0 16px;color:var(--ink,inherit);font-weight:600">Tambah app ke Home Screen dahulu (Share > Add to Home Screen), kemudian buka dari ikon itu dan sambung di sana.</p><button type="button" id="jQ" style="background:var(--blue);color:#fff;font-weight:700;border-radius:20px;min-height:54px;width:100%;margin-bottom:10px">Imbas kod QR</button><p class="soft" style="margin:0 0 22px;font-size:14px">Pada peranti yang sudah disambung, buka Tetapan dan pilih “Sambung peranti lain”.</p><form id="fJ"><label>URL web app<input id="jU" type="url" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec"></label><label>Kunci sambungan<input id="jK" autocomplete="off" autocapitalize="none" spellcheck="false"></label><p class="err" id="eJ" role="alert"></p><button id="sJ" style="background:var(--blue);color:#fff;border-radius:18px;min-height:54px;font-weight:700">Sambung</button></form></section><p id="status" role="status">Memuatkan rekod…</p>
+<p id="jI" class="soft" hidden style="margin:0 0 16px;color:var(--ink,inherit);font-weight:600">Tambah app ke Home Screen dahulu (Share > Add to Home Screen), kemudian buka dari ikon itu dan sambung di sana.</p><button type="button" id="jQ" style="background:var(--blue);color:#fff;font-weight:700;border-radius:20px;min-height:54px;width:100%;margin-bottom:10px">Imbas kod QR</button><p class="soft" style="margin:0 0 22px;font-size:14px">Pada peranti yang sudah disambung, buka Tetapan dan pilih “Sambung peranti lain”.</p><form id="fJ"><label>URL web app<input id="jU" type="url" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec"></label><label>Kunci sambungan<input id="jK" autocomplete="off" autocapitalize="none" spellcheck="false"></label><p class="err" id="eJ" role="alert"></p><button id="sJ" style="background:var(--blue);color:#fff;border-radius:18px;min-height:54px;font-weight:700">Sambung</button></form></section><p id="status" role="status" hidden></p>
 <style>
 #seg{display:flex;gap:8px;overflow-x:auto;margin:14px -18px 16px;padding-inline:18px;scrollbar-width:none}#seg button{flex:none;padding:0 16px;border-radius:22px;background:var(--field);font-weight:500;font-size:15px}#seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 #jars{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
@@ -203,7 +210,7 @@ let BH='ms',KM={};const RTL=()=>BH==='ar'||BH==='ur';
 const tj=(k,...a)=>(BH==='ms'?k:KM[k]||k).replace(/\{(\d)\}/g,(_,i)=>a[i]??'');
 const STAT=[];{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('script,style,svg,[data-mw]')||!/\p{L}{2}/u.test(n.data)?2:1});let n;while(n=w.nextNode())STAT.push([n,n.data.trim(),n.data]);
   document.querySelectorAll('[placeholder],[aria-label]').forEach(e=>['placeholder','aria-label'].forEach(a=>{const v=e.getAttribute(a);if(v&&/\p{L}{2}/u.test(v)&&!v.startsWith('http'))STAT.push([e,v,a])}))}
-const STAY=new Set(['MyStashes','MYR','Rates By Exchange Rate API','Menu']);
+const STAY=new Set(['MyStashes','','MYR','Rates By Exchange Rate API','Menu']);
 function statik(){STAT.forEach(([n,k,o])=>{if(STAY.has(k))return;n.nodeType===3?n.data=o.replace(k,()=>tj(k)):n.setAttribute(o,tj(k))});document.documentElement.lang=BH;document.documentElement.dir=RTL()?'rtl':'ltr'}
 const tarikh=(d,o)=>d.toLocaleDateString(LOK[BH]+'-u-nu-latn',o);
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
@@ -596,6 +603,11 @@ $('img').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)re
   catch{$('eP').textContent=tj('Gambar tidak dapat dibaca. Cuba gambar lain.')}finally{URL.revokeObjectURL(u)}};
 document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 $('filter').onchange=()=>{shown=40;log()};$('more').onclick=()=>{shown+=100;log()};
+/* skrin pembukaan */
+const spMula=performance.now(),tidur=t=>new Promise(r=>setTimeout(r,t));let spB=true,urut=0;
+const spTulis=(k,ralat)=>{$('spT').textContent=k?tj(k):'';$('spR').hidden=!ralat;$('spR').textContent=tj('Cuba semula')};
+const spTutup=()=>{if(!spB)return;spB=false;document.documentElement.classList.remove('spk');$('sp').classList.add('x');setTimeout(()=>$('sp').hidden=true,470)};
+const spPapar=()=>{spB=true;spTulis('Memuatkan rekod…');document.documentElement.classList.add('spk');$('sp').hidden=false;$('sp').classList.remove('x')};
 const say=m=>{$('status').textContent=m;$('status').hidden=!m};
 const KEY='tabung.sambungan',CACHE='tabung.rekod',URLOK=/^https:\/\/script\.google\.com\/(a\/macros\/[\w.-]+|macros)\/s\/[\w-]+\/exec$/;
 const ls={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}},del:k=>{try{localStorage.removeItem(k)}catch{}}};
@@ -605,26 +617,37 @@ async function call(f,a){if(!conn)throw Error('TIADA_SAMBUNGAN');
   const c=new AbortController(),t=setTimeout(()=>c.abort(),45000);
   try{const r=await fetch(conn.u,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({k:conn.k,f,a}),signal:c.signal,credentials:'omit'}),v=await r.json();if(!v.ok)throw Error(v.ralat||'RALAT');return v.data}finally{clearTimeout(t)}}
 let gem=false,at=0,mula=false;
-function terima(j){const v=JSON.parse(j);ls.set(CACHE,JSON.stringify({...v,gambar:v.gambar||imgs}));pots=v.pots.sort((a,b)=>a.ts-b.ts);if(v.gambar)imgs=v.gambar;txs=v.txs;gem=v.gemini;okP=okT=1;setting=v.tetapan||{};{const[n,k]=String(setting.matawang||'MY:MYR').split(':');MW=NEG.n.some(x=>x[0]===n)&&NEG.c[k]?{n,k}:{n:'MY',k:'MYR'};const[n2,k2]=String(setting.lihat||'').split(':');LH=k2&&NEG.c[k2]&&k2!==MW.k?{n:n2,k:k2}:null}mwShow();at=Date.now();$('sheet').href=v.url;$('sheet').hidden=false;say('');render();ambilKadar();if(setting.asas===false&&!mula&&navigator.onLine){mula=true;bukaMW('asas')}}
+function terima(j){urut++;const v=JSON.parse(j);ls.set(CACHE,JSON.stringify({...v,gambar:v.gambar||imgs}));pots=v.pots.sort((a,b)=>a.ts-b.ts);if(v.gambar)imgs=v.gambar;txs=v.txs;gem=v.gemini;okP=okT=1;setting=v.tetapan||{};{const[n,k]=String(setting.matawang||'MY:MYR').split(':');MW=NEG.n.some(x=>x[0]===n)&&NEG.c[k]?{n,k}:{n:'MY',k:'MYR'};const[n2,k2]=String(setting.lihat||'').split(':');LH=k2&&NEG.c[k2]&&k2!==MW.k?{n:n2,k:k2}:null}mwShow();at=Date.now();$('sheet').href=v.url;$('sheet').hidden=false;say('');render();ambilKadar();if(setting.asas===false&&!mula&&navigator.onLine){mula=true;bukaMW('asas')}}
 const tulis=async ops=>{const j=await call('tulis',JSON.stringify(ops));ops.forEach(([k,i,v])=>{if(k==='tabung'&&v?.img!==undefined)imgs[i]=v.img});terima(j)};
 P={doc:id=>({set:v=>tulis([['tabung',id,v]]),update:v=>{const{id:_,...o}=pots.find(p=>p.id===id);return tulis([['tabung',id,{...o,...v}]])}})};
 T={doc:id=>({set:v=>tulis([['tx',id,v]]),delete:()=>tulis([['tx',id,null]])})};
-const join=m=>{$('join').hidden=false;$('hd').hidden=true;document.querySelector('nav').hidden=true;document.querySelectorAll('[data-v]').forEach(e=>e.hidden=true);say('');$('eJ').textContent=m||'';$('jU').value=conn?.u||''};
+const join=m=>{spTutup();$('join').hidden=false;$('hd').hidden=true;document.querySelector('nav').hidden=true;document.querySelectorAll('[data-v]').forEach(e=>e.hidden=true);say('');$('eJ').textContent=m||'';$('jU').value=conn?.u||''};
 const masukApp=()=>{$('join').hidden=true;document.querySelector('nav').hidden=false;go('utama')};
 const SEBAB={KUNCI_SALAH:'Kunci sambungan tidak sah. Sila semak helaian “Sambungan”.',BELUM_SEDIA:'Persediaan belum lengkap. Jalankan fungsi “sediakan” dalam Apps Script.'};
 const sebab=e=>{const k=Object.keys(SEBAB).find(k=>String(e?.message).includes(k));return k&&tj(SEBAB[k])};
-const muat=async()=>{try{terima(await call('muat'));setTimeout(()=>document.body.classList.add('anim-off'),1600)}catch(e){const m=sebab(e);if(m)return join(m);
-  const c=ls.get(CACHE);if(!ready()&&c)try{terima(c);at=0}catch{}
-  say(ready()?tj('Luar talian. Rekod terakhir dipaparkan; perubahan tidak dapat disimpan buat masa ini.'):tj('Rekod tidak dapat dimuatkan. Sila semak sambungan internet dan cuba semula.'))}};
+const tenang=()=>setTimeout(()=>document.body.classList.add('anim-off'),1600);
+const dariCache=()=>{const c=ls.get(CACHE);if(!ready()&&c)try{terima(c);at=0;return true}catch{}return false};
+async function muat(mula){let u=urut,siap=false;
+  if(mula){spTulis('Memuatkan rekod…');setTimeout(()=>{if(!siap&&spB)spTulis('Sambungan agak perlahan. Masih mencuba…')},8000);
+    setTimeout(()=>{if(siap||!spB)return;if(dariCache()){u=urut;spTutup();tenang();say(tj('Mengemas kini rekod…'))}},3000)}
+  try{const j=await Promise.race([call('muat'),tidur(45000).then(()=>{throw Error('LAMBAT')})]);
+    if(mula&&spB)await tidur(Math.max(0,1300-(performance.now()-spMula)));siap=true;
+    if(!spB)while(document.querySelector('dialog[open]'))await tidur(400);
+    if(u===urut)terima(j);else say('');spTutup();tenang()}
+  catch(e){siap=true;const m=sebab(e);if(m)return join(m);dariCache();
+    if(ready()){spTutup();tenang();say(tj('Luar talian. Rekod terakhir dipaparkan; perubahan tidak dapat disimpan buat masa ini.'))}
+    else if(spB)spTulis('Rekod tidak dapat dimuatkan. Sila semak sambungan internet dan cuba semula.',true);
+    else say(tj('Rekod tidak dapat dimuatkan. Sila semak sambungan internet dan cuba semula.'))}}
+$('spR').onclick=()=>muat(true);
 $('fJ').onsubmit=async e=>{e.preventDefault();const u=$('jU').value.trim(),k=$('jK').value.trim(),er=m=>$('eJ').textContent=m;
   if(!URLOK.test(u))return er(tj('URL tidak sah. Ia bermula dengan https://script.google.com dan berakhir dengan /exec.'));if(!k)return er(tj('Sila masukkan kunci sambungan.'));
-  const old=conn;conn={u,k};$('sJ').disabled=true;$('sJ').textContent=tj('Menyambung…');er('');
-  try{const j=await call('muat');ls.set(KEY,JSON.stringify(conn));$('jK').value='';masukApp();terima(j)}catch(x){conn=old;er(sebab(x)||tj('Tidak dapat disambung. Semak URL, dan pastikan akses web app ditetapkan kepada “Anyone”.'))}
+  const old=conn;conn={u,k};spPapar();$('sJ').disabled=true;$('sJ').textContent=tj('Menyambung…');er('');
+  try{const j=await call('muat');ls.set(KEY,JSON.stringify(conn));$('jK').value='';masukApp();terima(j);spTutup();tenang()}catch(x){conn=old;spTutup();er(sebab(x)||tj('Tidak dapat disambung. Semak URL, dan pastikan akses web app ditetapkan kepada “Anyone”.'))}
   finally{$('sJ').disabled=false;$('sJ').textContent=tj('Sambung')}};
 $('out').onclick=()=>toast(tj('Putuskan sambungan? Rekod dalam Google Sheets tidak dipadam.'),async()=>{ls.del(KEY);ls.del(CACHE);location.reload()},tj('Putuskan'));
 addEventListener('online',()=>conn&&muat());
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 document.addEventListener('visibilitychange',()=>{if(conn&&!document.hidden&&Date.now()-at>30000&&!document.querySelector('dialog[open]'))muat()});
-(async()=>{const n=(navigator.language||'').slice(0,2),k=ls.get('tabung.bahasa')||(conn?'ms':BHS[n]?n:'ms');if(!await bahasa(k))await bahasa('ms');if(!conn)ls.set('tabung.bahasa',BH);conn?muat():join()})();
+(async()=>{const n=(navigator.language||'').slice(0,2),k=ls.get('tabung.bahasa')||(conn?'ms':BHS[n]?n:'ms');if(!await bahasa(k))await bahasa('ms');if(!conn)ls.set('tabung.bahasa',BH);conn?muat(true):join()})();
 
 }</script></body></html>
