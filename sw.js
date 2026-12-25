@@ -1,8 +1,8 @@
 // App dibuka terus daripada simpanan peranti; versi baharu dimuat turun di belakang.
 // Rekod kewangan tidak disimpan di sini. Tukar V bagi setiap keluaran, dan ASET hanya jika gambar atau fon berubah.
-const V = 'mystashes-v16', ASET = 'mystashes-aset-1';
+const V = 'mystashes-v17', ASET = 'mystashes-aset-1';
 const F = ['./', 'manifest.json', 'logo.svg', 'negara.js', 'qr.js'];
-const A = ["onest.woff2", "onest-ext.woff2", "bendera.webp", "ikon-192.png", "ikon-180.png", "ik-ac.webp", "ik-rumah.webp", "ik-wifi.webp", "ik-api.webp", "ik-topi.webp", "ik-air.webp", "ik-jalan.webp", "ik-kereta.webp", "ik-servis.webp", "ik-beg.webp", "ik-video.webp", "ik-pin.webp", "ik-tadika.webp", "ik-cop.webp", "ik-web.webp", "ik-rtk.webp", "ik-rtm.webp", "ik-motor.webp", "ik-kecemasan.webp", "ik-umrah.webp", "ik-balang.webp", "ik-gaji.webp", "ik-koin.webp", "ik-carta.webp", "ik-kerja.webp", "ik-hadiah.webp", "ik-hati.webp", "ik-pesawat.webp", "ik-makan.webp", "ik-buku.webp", "ik-laptop.webp", "ik-cincin.webp", "ik-minyak.webp", "ik-sukan.webp", "ik-baju.webp", "ik-telefon.webp"];
+const A = ["onest.woff2", "onest-ext.woff2", "bendera.webp", "ikon-192.png", "ikon-180.png", "ik-ac.webp", "ik-rumah.webp", "ik-wifi.webp", "ik-api.webp", "ik-topi.webp", "ik-air.webp", "ik-jalan.webp", "ik-kereta.webp", "ik-servis.webp", "ik-beg.webp", "ik-video.webp", "ik-pin.webp", "ik-tadika.webp", "ik-cop.webp", "ik-web.webp", "ik-rtk.webp", "ik-rtm.webp", "ik-motor.webp", "ik-kecemasan.webp", "ik-umrah.webp", "ik-balang.webp", "ik-gaji.webp", "ik-koin.webp", "ik-carta.webp", "ik-kerja.webp", "ik-hadiah.webp", "ik-hati.webp", "ik-pesawat.webp", "ik-makan.webp", "ik-buku.webp", "ik-laptop.webp", "ik-cincin.webp", "ik-minyak.webp", "ik-sukan.webp", "ik-baju.webp", "ik-telefon.webp", "ik-zakat.webp", "ik-niaga.webp", "ik-korban.webp", "ik-aqiqah.webp", "ik-sedekah.webp", "ik-fitrah.webp", "ik-masjid.webp", "ik-quran.webp", "ik-raya.webp", "ik-ramadan.webp", "ik-emas.webp"];
 const muat = u => new Request(u, { cache: 'reload' });
 self.addEventListener('install', e => e.waitUntil((async () => {
   const kunci = await caches.keys(), bahasa = new Set();
